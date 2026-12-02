@@ -1,0 +1,73 @@
+# 1편 — 디버거는 무엇을 보고 있나
+
+같은 `add` 함수를 WinDbg에서 **심볼 없이 한 번, 심볼을 넣고 한 번** 보면서 기계어·어셈블리·심볼의 관계를 확인합니다.
+
+영상: [영상 링크]
+
+## 파일
+
+| 파일 | 내용 |
+| --- | --- |
+| `symdemo.c` | 예제 소스. `add(3, 4)`를 호출하고 결과를 출력 |
+| `build.bat` | 빌드 후 exe와 PDB를 데모용 위치로 나눠 배치 |
+
+## 빌드
+
+**x64 Native Tools Command Prompt for VS**에서:
+
+```
+cd ep01-debugger-view
+build.bat
+```
+
+실행 후 파일 위치:
+
+```
+C:\Lab\ep01\symdemo.exe       ← exe 옆에는 PDB가 없음
+C:\Lab\ep01\pdb\symdemo.pdb   ← 데모 중간에 .sympath+로 추가
+```
+
+빌드 옵션:
+
+- `/Od` — 최적화를 꺼서 `add`가 인라인되지 않게 합니다.
+- `/Zi`, `/DEBUG` — PDB를 만듭니다.
+- `/INCREMENTAL:NO` — 증분 링크의 점프 테이블 때문에 `add`가 `jmp` 한 줄로만 보이는 것을 막습니다.
+
+## 데모 명령
+
+WinDbg에서 **File › Launch executable**로 `C:\Lab\ep01\symdemo.exe`를 실행한 뒤:
+
+심볼 없이
+
+```
+lm m symdemo
+u $exentry
+u symdemo+0x1000
+```
+
+심볼을 넣고
+
+```
+.sympath+ C:\Lab\ep01\pdb
+.reload
+lm m symdemo
+u $exentry
+uf symdemo!add
+x symdemo!*
+```
+
+지역 변수 보기 (private 심볼)
+
+```
+bp symdemo!add
+g
+dv
+```
+
+`dv` 결과에 `a = 0n3`, `b = 0n4`처럼 매개변수 이름과 값이 보입니다.
+
+## 주의
+
+- `symdemo+0x1000`의 오프셋은 예시입니다. 심볼을 넣은 상태에서 `? symdemo!add - symdemo`로 실제 오프셋을 확인하세요. 컴파일러 버전에 따라 달라집니다.
+- 다시 빌드하면 PDB의 GUID가 바뀝니다. 예전 PDB와 섞이지 않도록 항상 `build.bat`으로 다시 배치하세요.
+- `build\` 폴더나 exe 옆에 `symdemo.pdb`가 남아 있으면 WinDbg가 바로 찾아내서 "심볼 없는 화면"이 나오지 않습니다.

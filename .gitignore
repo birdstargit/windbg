@@ -1,0 +1,17 @@
+# Build output (every episode folder)
+build/
+*.exe
+*.dll
+*.sys
+*.pdb
+*.obj
+*.ilk
+*.exp
+*.lib
+
+# Debugger and editor leftovers
+*.dmp
+*.run
+*.idx
+*.user
+.vs/

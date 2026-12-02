@@ -1,6 +1,6 @@
 # 2편 — 실습 환경 만들기
 
-WinDbg와 Visual Studio를 설치하고, 이 저장소를 받아 1편 예제를 빌드한 뒤, 심볼 경로를 설정합니다. 마지막에는 1편에서 보기만 했던 데모를 직접 재현합니다. 이 회차에는 새 예제가 없고, 1편 예제(`ep01-debugger-view`)를 그대로 씁니다.
+WinDbg와 Visual Studio를 설치하고, 이 저장소를 받아 1편 예제를 빌드한 뒤, 심볼 경로를 설정합니다. 마지막에는 1편에서 보기만 했던 데모를 직접 재현합니다. 이 회차에는 새 예제가 없고, 1편 예제(`part1-basics/ep01-debugger-view`)를 그대로 씁니다.
 
 영상: [영상 링크]
 
@@ -10,7 +10,7 @@ WinDbg와 Visual Studio를 설치하고, 이 저장소를 받아 1편 예제를 
 winget install Microsoft.WinDbg
 ```
 
-Visual Studio Community는 **C++를 사용한 데스크톱 개발** 워크로드를 체크해서 설치합니다. Git은 선택입니다. 자세한 순서는 [저장소 첫 화면의 시작하기](../README.md#시작하기)를 보세요.
+Visual Studio Community는 **C++를 사용한 데스크톱 개발** 워크로드를 체크해서 설치합니다. Git은 선택입니다. 자세한 순서는 [저장소 첫 화면의 시작하기](../../README.md#시작하기)를 보세요.
 
 ## 2. 예제 받기와 빌드
 
@@ -19,11 +19,11 @@ Visual Studio Community는 **C++를 사용한 데스크톱 개발** 워크로드
 ```
 cd C:\
 git clone https://github.com/birdstargit/windbg.git
-cd C:\windbg\ep01-debugger-view
+cd C:\windbg\part1-basics\ep01-debugger-view
 build.bat
 ```
 
-ZIP으로 받았다면 `C:\windbg-main\ep01-debugger-view`로 이동해 `build.bat`을 실행합니다.
+ZIP으로 받았다면 `C:\windbg-main\part1-basics\ep01-debugger-view`로 이동해 `build.bat`을 실행합니다.
 
 ## 3. 심볼 경로 설정
 

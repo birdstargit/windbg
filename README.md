@@ -7,14 +7,67 @@ WinDbg로 Windows 프로그램과 드라이버를 디버깅하는 방법을 처�
 | 회차 | 주제 | 폴더 | 영상 |
 | --- | --- | --- | --- |
 | 1편 | 디버거는 무엇을 보고 있나 — 기계어, 어셈블리, 심볼 | [ep01-debugger-view](ep01-debugger-view/) | [영상 링크] |
-| 2편 | WinDbg 설치와 심볼 설정 | [ep02-install-symbols](ep02-install-symbols/) | [영상 링크] |
+| 2편 | 실습 환경 만들기 — WinDbg 설치, 예제 빌드, 심볼 설정 | [ep02-install-symbols](ep02-install-symbols/) | [영상 링크] |
 | 3편 | 기본 명령: 브레이크포인트와 스택 | 준비 중 | |
 
-## 준비물
+## 시작하기
 
-- Windows 10/11 PC 또는 VM (실습은 VM을 권장합니다)
-- WinDbg — `winget install Microsoft.WinDbg`
-- 예제 빌드용 Visual Studio (C++ 데스크톱 개발 워크로드)
+영상 2편과 같은 순서입니다. 한 번만 해 두면 이후 회차도 같은 방법으로 빌드합니다.
+
+### 1. 준비물 설치
+
+- **Windows 10/11 PC 또는 VM** — 실습은 VM을 권장합니다.
+- **WinDbg**
+
+  ```
+  winget install Microsoft.WinDbg
+  ```
+
+- **Visual Studio Community** (무료) — 설치 화면에서 **C++를 사용한 데스크톱 개발** 워크로드를 꼭 체크하세요. 빠지면 `cl.exe`가 없어 빌드되지 않습니다.
+- **Git** (선택) — 없으면 아래의 ZIP 다운로드를 쓰면 됩니다.
+
+  ```
+  winget install --id Git.Git -e --source winget
+  ```
+
+  설치 후에는 열려 있던 명령 프롬프트를 모두 닫고 새로 여세요.
+
+### 2. 빌드용 명령 프롬프트 열기
+
+시작 메뉴에서 **x64 Native Tools Command Prompt for VS**를 검색해 실행합니다. 일반 `cmd`나 PowerShell에서는 `cl.exe`를 찾지 못합니다. 이름에 **x64**가 들어간 것을 고르세요.
+
+### 3. 저장소 받기
+
+Git으로 받기:
+
+```
+cd C:\
+git clone https://github.com/birdstargit/windbg.git
+cd C:\windbg
+```
+
+또는 ZIP으로 받기: 이 페이지의 **Code › Download ZIP**을 누르고 압축을 풉니다. 폴더 이름이 `windbg-main`이 됩니다.
+
+```
+cd C:\windbg-main
+```
+
+### 4. 회차 예제 빌드
+
+```
+cd ep01-debugger-view
+build.bat
+```
+
+마지막에 `Done.`과 함께 exe와 pdb 위치가 나오면 성공입니다. 실습 파일은 `C:\Lab\ep01\`에 놓입니다. 이후 실습 순서는 각 회차 폴더의 README를 보세요.
+
+### 막힐 때
+
+| 증상 | 원인과 대처 |
+| --- | --- |
+| `'cl' is not recognized` / `[ERROR] cl.exe not found` | 일반 cmd에서 실행했거나 C++ 워크로드가 없습니다. x64 Native Tools Command Prompt for VS에서 다시 실행하세요. |
+| `'git' is not recognized` | Git 설치 후 프롬프트를 새로 열지 않았습니다. 창을 모두 닫고 다시 여세요. |
+| `[WARN]`이 출력됨 | 빌드 폴더나 exe 옆에 PDB가 남아 있습니다. 해당 파일을 지우고 `build.bat`을 다시 실행하세요. |
 
 ## 폴더 규칙
 

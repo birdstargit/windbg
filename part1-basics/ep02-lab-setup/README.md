@@ -87,3 +87,4 @@ dv
 | 내 프로그램 함수 이름만 안 보임 | PDB가 경로에 없거나 다시 빌드해 짝이 안 맞음 | `!sym noisy` 후 `.reload`, `.sympath+`로 추가 |
 | 메모장에 붙었는데 기대한 스택이 아님 | Attach 시 디버거가 만든 스레드에서 멈춤 | `k` 대신 `~0 k` |
 | `build.bat`에서 `cl.exe not found` | 일반 cmd에서 실행 | x64 Native Tools Command Prompt for VS에서 실행 |
+| 심볼 경로에서 PDB 폴더를 빼고 싶음 | `.sympath+`로 추가한 항목만 지우는 명령은 없음 | `.symfix C:\Symbols`로 표준 경로로 덮어쓰고 WinDbg를 다시 열기 |

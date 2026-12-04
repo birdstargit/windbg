@@ -77,3 +77,15 @@ dv
 - 심볼을 쓸 때 `*** WARNING: Unable to verify checksum for symdemo.exe`가 나오는 것은 정상입니다. 예제 빌드에 체크섬을 넣지 않아서 나오는 경고입니다.
 - 다시 빌드하면 PDB의 GUID가 바뀝니다. 예전 PDB와 섞이지 않도록 항상 `build.bat`으로 다시 배치하세요.
 - `build\` 폴더나 exe 옆에 `symdemo.pdb`가 남아 있으면 WinDbg가 바로 찾아내서 "심볼 없는 화면"이 나오지 않습니다.
+
+## 데모를 처음부터 다시 하려면
+
+`.sympath+`로 넣은 PDB 폴더는 한 항목만 빼는 명령이 없습니다. 아래처럼 표준 경로로 덮어쓰고, WinDbg를 닫았다가 `symdemo.exe`를 새로 여세요. 이미 로드된 심볼은 같은 세션에 남아 있기 때문입니다.
+
+```
+.symfix C:\Symbols
+.reload
+.sympath
+```
+
+WinDbg를 다시 열어도 `C:\Lab\part1\ep01\pdb`가 남아 있다면 **File › Settings › Debugging settings**의 Symbol path와 환경 변수 `_NT_SYMBOL_PATH`를 확인하세요.

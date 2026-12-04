@@ -43,20 +43,23 @@ WinDbg에서 **File › Launch executable**로 `C:\Lab\part1\ep01\symdemo.exe`�
 
 ```
 lm m symdemo
-u $exentry
 u symdemo+0x1000
 ```
+
+`lm`에는 `(deferred)`로, `u`의 이름 자리에는 `symdemo+0x1000:`처럼 모듈+오프셋만 보입니다.
 
 심볼을 넣고
 
 ```
 .sympath+ C:\Lab\part1\ep01\pdb
 .reload
+u symdemo+0x1000
 lm m symdemo
-u $exentry
 uf symdemo!add
 x symdemo!*
 ```
+
+같은 `u` 명령인데 이번에는 `symdemo!add:`가 붙어 나옵니다. `.reload` 직후의 `lm`은 아직 `(deferred)`이므로, `u`로 심볼을 한 번 쓴 다음 `lm`을 치면 private PDB 심볼로 바뀐 것을 볼 수 있습니다.
 
 지역 변수 보기 (private 심볼)
 
@@ -70,6 +73,7 @@ dv
 
 ## 주의
 
-- `symdemo+0x1000`의 오프셋은 예시입니다. 심볼을 넣은 상태에서 `? symdemo!add - symdemo`로 실제 오프셋을 확인하세요. 컴파일러 버전에 따라 달라집니다.
+- `symdemo+0x1000`의 오프셋은 강의 녹화 환경에서 확인한 값입니다. 컴파일러 버전에 따라 다를 수 있으니, 심볼을 넣은 상태에서 `? symdemo!add - symdemo`로 확인하세요.
+- 심볼을 쓸 때 `*** WARNING: Unable to verify checksum for symdemo.exe`가 나오는 것은 정상입니다. 예제 빌드에 체크섬을 넣지 않아서 나오는 경고입니다.
 - 다시 빌드하면 PDB의 GUID가 바뀝니다. 예전 PDB와 섞이지 않도록 항상 `build.bat`으로 다시 배치하세요.
 - `build\` 폴더나 exe 옆에 `symdemo.pdb`가 남아 있으면 WinDbg가 바로 찾아내서 "심볼 없는 화면"이 나오지 않습니다.

@@ -69,6 +69,8 @@ lm m symdemo
 u symdemo+0x1000
 .sympath+ C:\Lab\part1\ep01\pdb
 .reload
+u symdemo+0x1000
+lm m symdemo
 uf symdemo!add
 bp symdemo!add
 g

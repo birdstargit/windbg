@@ -61,7 +61,7 @@ cd part1-basics\ep01-debugger-view
 build.bat
 ```
 
-마지막에 `Done.`과 함께 exe와 pdb 위치가 나오면 성공입니다. 실습 파일은 `C:\Lab\ep01\`에 놓입니다. 이후 실습 순서는 각 회차 폴더의 README를 보세요.
+마지막에 `Done.`과 함께 exe와 pdb 위치가 나오면 성공입니다. 실습 파일은 `C:\Lab\part1\ep01\`에 놓입니다. 이후 실습 순서는 각 회차 폴더의 README를 보세요.
 
 ### 막힐 때
 
@@ -75,7 +75,7 @@ build.bat
 
 - 부 폴더 `partN-주제` 아래에 회차 폴더 `epNN-주제`를 둡니다. 편 번호는 부와 상관없이 1편, 2편, 3편…으로 계속 이어집니다.
 - 빌드는 각 폴더의 `build.bat`을 **x64 Native Tools Command Prompt for VS**에서 실행합니다.
-- 빌드 결과물(exe, pdb, obj)은 저장소에 올리지 않습니다. 실습 파일은 `C:\Lab\epNN\`에 놓입니다.
+- 빌드 결과물(exe, pdb, obj)은 저장소에 올리지 않습니다. 실습 파일은 `C:\Lab\partN\epNN\`에 놓입니다.
 
 ## 문의
 

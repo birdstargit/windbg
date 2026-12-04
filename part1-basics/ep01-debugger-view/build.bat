@@ -6,13 +6,13 @@ rem  WinDbg lecture ep01 - build symdemo and place the files
 rem  Run in "x64 Native Tools Command Prompt for VS".
 rem
 rem  Result:
-rem    C:\Lab\ep01\symdemo.exe        (no PDB next to it)
-rem    C:\Lab\ep01\pdb\symdemo.pdb    (hidden until .sympath+)
+rem    C:\Lab\part1\ep01\symdemo.exe        (no PDB next to it)
+rem    C:\Lab\part1\ep01\pdb\symdemo.pdb    (hidden until .sympath+)
 rem ------------------------------------------------------------
 
 set "SRC=%~dp0symdemo.c"
 set "BUILD=%~dp0build"
-set "LAB=C:\Lab\ep01"
+set "LAB=C:\Lab\part1\ep01"
 
 where cl >nul 2>nul
 if errorlevel 1 (

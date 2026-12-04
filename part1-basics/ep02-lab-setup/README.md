@@ -62,12 +62,12 @@ _NT_SYMBOL_PATH = srv*C:\Symbols*https://msdl.microsoft.com/download/symbols
 
 ## 5. 1편 데모 직접 해 보기
 
-WinDbg에서 **File › Launch executable**로 `C:\Lab\ep01\symdemo.exe`를 엽니다.
+WinDbg에서 **File › Launch executable**로 `C:\Lab\part1\ep01\symdemo.exe`를 엽니다.
 
 ```
 lm m symdemo
 u symdemo+0x1000
-.sympath+ C:\Lab\ep01\pdb
+.sympath+ C:\Lab\part1\ep01\pdb
 .reload
 uf symdemo!add
 bp symdemo!add

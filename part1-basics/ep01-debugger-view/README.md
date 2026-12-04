@@ -25,8 +25,8 @@ build.bat
 실행 후 파일 위치:
 
 ```
-C:\Lab\ep01\symdemo.exe       ← exe 옆에는 PDB가 없음
-C:\Lab\ep01\pdb\symdemo.pdb   ← 데모 중간에 .sympath+로 추가
+C:\Lab\part1\ep01\symdemo.exe       ← exe 옆에는 PDB가 없음
+C:\Lab\part1\ep01\pdb\symdemo.pdb   ← 데모 중간에 .sympath+로 추가
 ```
 
 빌드 옵션:
@@ -37,7 +37,7 @@ C:\Lab\ep01\pdb\symdemo.pdb   ← 데모 중간에 .sympath+로 추가
 
 ## 데모 명령
 
-WinDbg에서 **File › Launch executable**로 `C:\Lab\ep01\symdemo.exe`를 실행한 뒤:
+WinDbg에서 **File › Launch executable**로 `C:\Lab\part1\ep01\symdemo.exe`를 실행한 뒤:
 
 심볼 없이
 
@@ -50,7 +50,7 @@ u symdemo+0x1000
 심볼을 넣고
 
 ```
-.sympath+ C:\Lab\ep01\pdb
+.sympath+ C:\Lab\part1\ep01\pdb
 .reload
 lm m symdemo
 u $exentry

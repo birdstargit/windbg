@@ -43,10 +43,12 @@ WinDbg로 Windows 프로그램과 드라이버를 디버깅하는 방법을 처�
 Git으로 받기:
 
 ```
-cd C:\
-git clone https://github.com/birdstargit/windbg.git
+cd /d C:\
+git clone https://github.com/birdstargit/windbg.git C:\windbg
 cd C:\windbg
 ```
+
+x64 Native Tools 프롬프트는 `C:\Program Files\...`에서 시작하므로, `cd /d C:\` 없이 clone하면 `Permission denied`가 납니다. 위처럼 받을 위치(`C:\windbg`)를 직접 적어 주면 어디서 실행해도 같은 곳에 받아집니다.
 
 또는 ZIP으로 받기: 이 페이지의 **Code › Download ZIP**을 누르고 압축을 풉니다. 폴더 이름이 `windbg-main`이 됩니다.
 

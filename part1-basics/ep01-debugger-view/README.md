@@ -46,7 +46,7 @@ lm m symdemo
 u symdemo+0x1000
 ```
 
-`lm`에는 `(deferred)`로, `u`의 이름 자리에는 `symdemo+0x1000:`처럼 모듈+오프셋만 보입니다.
+`lm`에는 `(no symbols)`로, `u`의 이름 자리에는 `symdemo+0x1000:`처럼 모듈+오프셋만 보입니다.
 
 심볼을 넣고
 
@@ -59,7 +59,7 @@ uf symdemo!add
 x symdemo!*
 ```
 
-같은 `u` 명령인데 이번에는 `symdemo!add:`가 붙어 나옵니다. `.reload` 직후의 `lm`은 아직 `(deferred)`이므로, `u`로 심볼을 한 번 쓴 다음 `lm`을 치면 private PDB 심볼로 바뀐 것을 볼 수 있습니다.
+같은 `u` 명령인데 이번에는 `symdemo!add [c:\windbg\...\symdemo.c @ 7]:`처럼 함수 이름과 소스 위치가 붙어 나옵니다. `.reload` 직후의 `lm`은 `(deferred)`일 수 있으므로, `u`로 심볼을 한 번 쓴 다음 `lm`을 치면 private PDB 심볼로 바뀐 것을 볼 수 있습니다.
 
 지역 변수 보기 (private 심볼)
 

@@ -17,8 +17,8 @@ Visual Studio Community는 **C++를 사용한 데스크톱 개발** 워크로드
 **x64 Native Tools Command Prompt for VS**에서:
 
 ```
-cd C:\
-git clone https://github.com/birdstargit/windbg.git
+cd /d C:\
+git clone https://github.com/birdstargit/windbg.git C:\windbg
 cd C:\windbg\part1-basics\ep01-debugger-view
 build.bat
 ```

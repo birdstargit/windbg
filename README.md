@@ -8,7 +8,7 @@ WinDbg로 Windows 프로그램과 드라이버를 디버깅하는 방법을 처�
 | --- | --- | --- | --- | --- |
 | 1부 기초 | 1편 | 디버거는 무엇을 보고 있나 — 기계어, 어셈블리, 심볼 | [part1-basics/ep01-debugger-view](part1-basics/ep01-debugger-view/) | [영상 링크] |
 | 1부 기초 | 2편 | 실습 환경 만들기 — WinDbg 설치, 예제 빌드, 심볼 설정 | [part1-basics/ep02-lab-setup](part1-basics/ep02-lab-setup/) | [영상 링크] |
-| 2부 유저 모드 디버깅 | 1편 | 기본 명령: 브레이크포인트와 스택 | 준비 중 | |
+| 2부 유저 모드 디버깅 | 1편 | 브레이크포인트와 스택 | [part2-usermode/ep01-breakpoints-stack](part2-usermode/ep01-breakpoints-stack/) | [영상 링크] |
 
 강의는 다섯 개의 큰 단계(기초 → 유저 모드 디버깅 → 커널 디버깅과 드라이버 → 크래시 덤프 분석 → 고급)를 단계마다 여러 편에 걸쳐 진행하며, 회차 폴더는 계속 추가됩니다.
 

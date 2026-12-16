@@ -114,7 +114,7 @@ dd memdemo!g_accounts L4
 
 ```
 bc *
-.restart
+(Ctrl+Shift+F5 = Restart 버튼으로 다시 시작)
 bp memdemo!main
 g
 ba w4 memdemo!g_accounts+0x34
@@ -124,6 +124,8 @@ g
 k
 db memdemo!g_accounts+0x28 L20
 ```
+
+`.restart` 명령이 동작하지 않는 WinDbg가 있습니다. 처음부터 다시 실행할 때는 리본의 **Restart** 버튼(Ctrl+Shift+F5)이나 **File › Launch executable**을 쓰세요.
 
 `g_accounts[1].balance`의 주소는 `g_accounts + 0x28(두 번째 계좌) + 0xc(balance)` = `+0x34`입니다.
 

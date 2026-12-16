@@ -5,5 +5,6 @@
 | 회차 | 주제 | 폴더 |
 | --- | --- | --- |
 | 1편 | 브레이크포인트와 스택 | [ep01-breakpoints-stack](ep01-breakpoints-stack/) |
+| 2편 | 메모리와 데이터 보기 | [ep02-memory-data](ep02-memory-data/) |
 
 처음이라면 [저장소 첫 화면의 시작하기](../README.md#시작하기)부터 보세요.

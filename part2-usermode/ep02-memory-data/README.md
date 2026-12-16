@@ -80,10 +80,12 @@ dq memdemo!g_accounts+0x20 L1
 
 ```
 dt memdemo!_ACCOUNT
-dt memdemo!_ACCOUNT memdemo!g_accounts
 dx memdemo!g_accounts
+dx memdemo!g_accounts[0]
 dx memdemo!g_head->next
 ```
+
+`dt`는 레이아웃(오프셋과 타입)을, `dx`는 실제 값을 보여 줍니다. `dt memdemo!_ACCOUNT memdemo!g_accounts`처럼 심볼 이름을 두 번째 인자로 주면 필드 이름으로 읽혀 `Cannot find specified field members.`가 나옵니다. `typedef` 이름(`memdemo!ACCOUNT`)으로도 `dt`가 됩니다.
 
 ### 4. 문자열과 포인터
 
@@ -138,7 +140,7 @@ db memdemo!g_accounts+0x28 L20
 | `da` / `du` | ASCII / 유니코드(UTF-16) 문자열 |
 | `dps` | 포인터 크기로 읽고 심볼 이름을 붙임 |
 | `L개수` | 몇 개를 볼지 (`L30`, `L4`) |
-| `dt 타입 [주소]` | 구조체 레이아웃 / 그 주소의 값 |
+| `dt 타입` | 구조체 레이아웃 (오프셋과 타입) |
 | `dx 식` | C 식으로 값 보기 (`g_head->next`) |
 | `? 식` / `.formats 값` | 계산 / 여러 형식으로 보기 |
 | `poi(주소)` | 그 주소에 든 포인터 값 |

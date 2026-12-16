@@ -123,16 +123,19 @@ k
 g
 k
 db memdemo!g_accounts+0x28 L20
+bc 1
+gu
+db memdemo!g_accounts+0x28 L20
 ```
 
 `.restart` 명령이 동작하지 않는 WinDbg가 있습니다. 처음부터 다시 실행할 때는 리본의 **Restart** 버튼(Ctrl+Shift+F5)이나 **File › Launch executable**을 쓰세요.
 
 `g_accounts[1].balance`의 주소는 `g_accounts + 0x28(두 번째 계좌) + 0xc(balance)` = `+0x34`입니다.
 
-- 첫 번째로 멈추는 곳: `init_accounts` 32행, 잔액 2000을 넣는 정상적인 쓰기
-- 두 번째로 멈추는 곳: `strcpy` 안. `k`를 보면 `rename_account`(41행)가 부른 것입니다.
+- 첫 번째로 멈추는 곳: `memdemo!init_accounts+0x93`. 32행에서 잔액 2000을 넣는 정상적인 쓰기입니다. `ba`는 쓰기 직후에 멈추므로 `k`에는 33행으로 보입니다.
+- 두 번째로 멈추는 곳: `memdemo!__entry_from_strcat_in_strcpy+0x55`. CRT의 `strcpy` 안입니다. `k`를 보면 `rename_account`가 불렀습니다(`k`는 돌아갈 줄을 보여주므로 41행이 아니라 42행으로 표시).
 
-`db`로 보면 `leejaehyun`의 `un`과 끝의 `00`이 `balance` 자리를 덮었습니다. `.formats 0x6e75`의 `Chars`에서 `nu`가 보이는 것도 같은 이유입니다(리틀 엔디언이라 `u`가 낮은 바이트).
+두 번째 멈춤 직후의 `db`는 `75 07 00 00`입니다. `strcpy`가 한 바이트씩 쓰는 중이라 아직 `u`만 덮였습니다. `bc 1`로 `ba`를 지우고 `gu`로 빠져나오면(지우지 않으면 다음 바이트를 쓸 때 또 멈춤) `leejaehyun`의 `un`과 끝의 `00`이 `balance` 자리를 덮은 것이 보입니다. `.formats 0x6e75`의 `Chars`에서 `nu`가 보이는 것도 같은 이유입니다(리틀 엔디언이라 `u`가 낮은 바이트).
 
 ## 이번 편 명령
 

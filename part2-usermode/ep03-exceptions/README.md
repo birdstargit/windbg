@@ -96,7 +96,9 @@ g
 !analyze -v
 ```
 
-다시 `g`를 치면 처리할 곳이 없어 `(!!! second chance !!!)`로 멈춥니다. `!analyze -v`가 예외 코드, 읽으려던 주소, 문제의 소스 줄, 스택을 정리해 줍니다.
+다시 `g`를 치면 처리할 곳이 없어 `(!!! second chance !!!)`로 멈춥니다. `!analyze -v`가 예외 코드, 읽으려던 주소, 문제의 소스 줄(`FAULTING_SOURCE_CODE`), 분류(`INVALID_POINTER_READ`)를 정리해 줍니다.
+
+second chance에서 `g`를 한 번 더 치면 프로그램이 끝나지 않고 같은 명령이 다시 실행되어 first chance부터 반복됩니다. 처음부터 다시 하려면 **Restart** 버튼(Ctrl+Shift+F5)을 쓰세요. `.restart` 명령은 열어 둔 로그 파일을 닫습니다.
 
 ### 3. 예외 설정 바꾸기
 

@@ -6,5 +6,6 @@
 | --- | --- | --- |
 | 1편 | 브레이크포인트와 스택 | [ep01-breakpoints-stack](ep01-breakpoints-stack/) |
 | 2편 | 메모리와 데이터 보기 | [ep02-memory-data](ep02-memory-data/) |
+| 3편 | 프로그램이 죽을 때: 예외와 크래시 | [ep03-exceptions](ep03-exceptions/) |
 
 처음이라면 [저장소 첫 화면의 시작하기](../README.md#시작하기)부터 보세요.

@@ -10,6 +10,7 @@ WinDbg로 Windows 프로그램과 드라이버를 디버깅하는 방법을 처�
 | 1부 기초 | 2편 | 실습 환경 만들기 — WinDbg 설치, 예제 빌드, 심볼 설정 | [part1-basics/ep02-lab-setup](part1-basics/ep02-lab-setup/) | [영상 링크] |
 | 2부 유저 모드 디버깅 | 1편 | 브레이크포인트와 스택 | [part2-usermode/ep01-breakpoints-stack](part2-usermode/ep01-breakpoints-stack/) | [영상 링크] |
 | 2부 유저 모드 디버깅 | 2편 | 메모리와 데이터 보기 | [part2-usermode/ep02-memory-data](part2-usermode/ep02-memory-data/) | [영상 링크] |
+| 2부 유저 모드 디버깅 | 3편 | 프로그램이 죽을 때: 예외와 크래시 | [part2-usermode/ep03-exceptions](part2-usermode/ep03-exceptions/) | [영상 링크] |
 
 강의는 다섯 개의 큰 단계(기초 → 유저 모드 디버깅 → 커널 디버깅과 드라이버 → 크래시 덤프 분석 → 고급)를 단계마다 여러 편에 걸쳐 진행하며, 회차 폴더는 계속 추가됩니다.
 

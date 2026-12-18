@@ -1,0 +1,8 @@
+$$ find_bad.txt - WinDbg lecture, part 2 episode 4
+$$ Prints every item with a negative price without stopping.
+$$ Run with:  $<C:\windbg\part2-usermode\ep04-conditional-bp\find_bad.txt
+.echo find_bad: items with a negative price
+bc *
+bp conddemo!process_item ".if (dwo(@rcx+8) & 0x80000000) { .printf \"BAD id=%d qty=%d price=%d\\n\", dwo(@rcx), dwo(@rcx+4), @@c++(((conddemo!ITEM *)@rcx)->price) }; gc"
+bl
+g

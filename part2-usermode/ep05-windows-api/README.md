@@ -124,3 +124,16 @@ level = 3
 ## 숙제
 
 `WriteFile`에 브레이크포인트를 걸어, 로그 파일에 무엇을 몇 바이트 쓰는지 확인하세요. (힌트: `WriteFile`의 두 번째 인자는 버퍼, 세 번째 인자는 바이트 수입니다.)
+
+## 리허설에서 확인한 것
+
+Windows 11 x64, 2026-12-22 리허설 기준입니다. 주소는 실행마다 다릅니다.
+
+- `x kernelbase!CreateFile*`는 15개가 나옵니다. public 심볼이라 괄호 안에 매개변수 대신 `(CreateFileW)`나 `(void)`가 보입니다.
+- `u kernel32!CreateFileW`는 `jmp qword ptr [KERNEL32!_imp_CreateFileW]` 한 줄뿐입니다. 실제 일은 KERNELBASE가 합니다.
+- 첫 번째 멈춤: `apidemo!write_log+0x3a`(19행), `du @rcx` → `C:\Lab\part2\ep05\apidemo.log`, `rdx=40000000`(GENERIC_WRITE), `r8=0`, `dd @rsp+28 L1` → `2`(CREATE_ALWAYS).
+- `dv`는 `Unable to enumerate locals, Win32 error 0n87` / `Private symbols (symbols.pri) are required for locals.`로 실패합니다.
+- 두 번째 멈춤: `apidemo!load_config+0x68`(32행), `C:\Lab\part2\ep05\config\app.ini`, `rdx=80000000`(GENERIC_READ), `[rsp+28]` → `3`(OPEN_EXISTING).
+- `gu` 뒤 `rax=ffffffffffffffff`(INVALID_HANDLE_VALUE), `!gle` → `0x3 The system cannot find the path specified.`, NTSTATUS `0xc000003a`.
+- `bp kernelbase!CreateFileW "du @rcx; gc"`는 이 두 파일만 찍습니다. `du`가 끝에 빈 문자열 `""` 한 줄을 더 찍을 수 있습니다.
+- 숙제 답: `WriteFile`은 `write_log+0x7c`(25행)에서 불립니다. `da @rdx` → `"apidemo started.."`(끝의 `..`는 `\r\n`), `r r8` → `0x11`(17바이트).

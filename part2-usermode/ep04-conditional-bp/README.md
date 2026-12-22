@@ -129,3 +129,8 @@ $<C:\windbg\part2-usermode\ep04-conditional-bp\find_bad.txt
 ## 숙제
 
 id 500인 항목을 처리하는 순간에 멈추세요. 히트 카운트와 조건식, 두 가지 방법으로 해 보세요.
+
+### 숙제 답 확인 (2부 5편 리허설)
+
+- 다시 시작한 직후 `bp conddemo!process_item 0n500` → id 500에서 멈춥니다.
+- `bp /w` 조건과 명령을 함께 쓸 수 있습니다. `bp /w "((conddemo!ITEM *)@rcx)->price < 0" conddemo!process_item ".printf \"BAD id=%d\\n\", dwo(@rcx); gc"`는 멈추지 않고 `BAD id=638`, `BAD id=902`를 찍습니다.

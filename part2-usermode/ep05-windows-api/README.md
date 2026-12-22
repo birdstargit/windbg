@@ -65,14 +65,14 @@ g
 k
 du @rcx
 r rdx, r8
-dq @rsp+28 L1
+dd @rsp+28 L1
 dv
 ```
 
 - `k`: `apidemo!write_log`가 불렀습니다. 첫 번째 호출은 로그 파일입니다.
 - `du @rcx`: 첫 번째 인자 `lpFileName`. 유니코드 문자열이라 `du`로 읽습니다.
 - `r rdx, r8`: 두 번째 `dwDesiredAccess`, 세 번째 `dwShareMode`.
-- `dq @rsp+28 L1`: 다섯 번째 인자 `dwCreationDisposition`. 인자가 넷을 넘으면 다섯 번째부터는 스택으로 넘어갑니다.
+- `dd @rsp+28 L1`: 다섯 번째 인자 `dwCreationDisposition`. 인자가 넷을 넘으면 다섯 번째부터는 스택으로 넘어갑니다. `DWORD`(4바이트) 인자라 `dd`로 읽습니다.
 - `dv`: Windows 모듈은 public 심볼뿐이라 지역 변수와 매개변수 이름이 없습니다.
 
 ### 3. 실패한 호출 찾기
@@ -116,7 +116,7 @@ level = 3
 | `bp kernelbase!API` | Windows API 입구에 브레이크포인트 |
 | `du @rcx` / `da @rcx` | 첫 번째 인자를 유니코드 / ASCII 문자열로 |
 | `r rcx, rdx, r8, r9` | 첫 번째~네 번째 인자 |
-| `dq @rsp+28 L1` | 입구에서 다섯 번째 인자 |
+| `dd @rsp+28 L1` | 입구에서 다섯 번째 인자 |
 | `gu` → `r rax` | 반환값 |
 | `!gle` | 마지막 오류 코드 (GetLastError) |
 | `ln 주소` | 그 주소에서 가장 가까운 심볼 |

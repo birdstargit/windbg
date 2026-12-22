@@ -8,5 +8,6 @@
 | 2편 | 메모리와 데이터 보기 | [ep02-memory-data](ep02-memory-data/) |
 | 3편 | 프로그램이 죽을 때: 예외와 크래시 | [ep03-exceptions](ep03-exceptions/) |
 | 4편 | 조건부 브레이크포인트와 자동화 | [ep04-conditional-bp](ep04-conditional-bp/) |
+| 5편 | 소스 없이 Windows API 따라가기 | [ep05-windows-api](ep05-windows-api/) |
 
 처음이라면 [저장소 첫 화면의 시작하기](../README.md#시작하기)부터 보세요.

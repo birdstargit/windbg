@@ -119,7 +119,7 @@ level = 3
 | `dd @rsp+28 L1` | 입구에서 다섯 번째 인자 |
 | `gu` → `r rax` | 반환값 |
 | `!gle` | 마지막 오류 코드 (GetLastError) |
-| `ln 주소` | 그 주소에서 가장 가까운 심볼 |
+| `u kernel32!API` | kernel32가 KERNELBASE로 넘기는 jmp 확인 |
 
 ## 숙제
 

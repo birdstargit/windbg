@@ -162,3 +162,4 @@ Windows 11 x64, WinDbg 1.2612, 2026-12-24 리허설 기준입니다. 주소와 I
 - `.childdbg 1`을 켜면 자식이 `ntdll!LdrpDoDebuggerBreak`에서 멈추고 프롬프트가 `1:002>`가 됩니다. `|`에 부모는 `create`, 자식은 `child`로 보입니다.
 - `q`로 끝내면 attachdemo도 바로 종료되고, `qd`로 떼어 내면 계속 실행됩니다(Enter로 `jobs done: 8`). 비침습 attach 뒤 `qd`하면 플래그는 그대로라 Enter에 `jobs done: 4`가 나옵니다.
 - Windows 11 메모장은 붙었다가 `qd`로 떼어 낸 뒤 멈춰 버렸습니다. 그래서 숙제 대상을 `ping`으로 바꿨습니다. 붙고 떼는 것만으로도 프로그램에 영향이 있을 수 있으니, 운영 중인 프로세스에는 신중하게 붙습니다.
+- 숙제 답: `PING.EXE`의 `~0k`는 `NtDelayExecution` ← `KERNELBASE!SleepEx` ← `PING!wmain+0x114f`입니다. 다음 ping까지 `Sleep`으로 기다리는 중입니다. 붙어 있는 동안 출력이 멈추고, `qd` 뒤 다시 찍힙니다.

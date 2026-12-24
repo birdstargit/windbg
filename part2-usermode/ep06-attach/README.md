@@ -59,8 +59,8 @@ C:\Lab\part2\ep06\attachdemo.exe
 WinDbg에서 **File › Attach to process**를 열고 `attachdemo.exe`를 고릅니다. 명령줄로는 이렇게 붙습니다.
 
 ```
-windbg -pn attachdemo.exe
-windbg -p 8124
+WinDbgX -pn attachdemo.exe
+WinDbgX -p 8124
 ```
 
 붙으면 디버거가 프로세스 안에 스레드를 하나 만들어 `ntdll!DbgBreakPoint`에서 멈춥니다. 이 스레드는 디버거가 넣은 것이라 프로그램의 스레드가 아닙니다.
@@ -104,7 +104,7 @@ qd
 `build.bat`을 다시 실행할 필요는 없습니다. `attachdemo.exe`를 새로 실행해 4번에서 멈추게 한 뒤:
 
 ```
-windbg -pv -pn attachdemo.exe
+WinDbgX -pv -pn attachdemo.exe
 ```
 
 (또는 Attach to process 화면에서 Non-invasive를 선택)
@@ -137,8 +137,8 @@ g
 | 명령 | 뜻 |
 | --- | --- |
 | File › Attach to process | 실행 중인 프로세스에 붙기 |
-| `windbg -p PID` / `-pn 이름` | 명령줄로 붙기 |
-| `windbg -pv …` | 비침습 attach (읽기만) |
+| `WinDbgX -p PID` / `-pn 이름` | 명령줄로 붙기 |
+| `WinDbgX -pv …` | 비침습 attach (읽기만) |
 | `~` / `~*k` | 스레드 목록 / 모든 스레드의 스택 |
 | `~Ns` | N번 스레드로 바꾸기 |
 | `ed 주소 값` | 메모리에 DWORD 쓰기 |
@@ -150,3 +150,14 @@ g
 ## 숙제
 
 메모장(`notepad.exe`)을 실행하고 WinDbg로 붙어서, 메인 스레드(`~0`)가 무엇을 기다리고 있는지 `k`로 확인하세요. 그리고 `qd`로 나온 뒤 메모장이 그대로 살아 있는지 확인하세요.
+
+## 리허설에서 확인한 것
+
+Windows 11 x64, WinDbg 1.2612, 2026-12-24 리허설 기준입니다. 주소와 Id는 실행마다 다릅니다.
+
+- Store판 WinDbg는 명령줄 이름이 `windbg`가 아니라 `WinDbgX`입니다.
+- 붙으면 `ntdll!DbgBreakPoint`에서 멈추고 프롬프트는 `0:004>`입니다. 스레드는 다섯 개입니다: 0 메인(`getchar` → `ReadFile`), 1 작업(`wait_for_config` 18행), 2·3 Windows 스레드 풀(`TppWorkerThread`), 4 디버거가 넣은 스레드(`DbgUiRemoteBreakin`).
+- 고친 뒤 다시 멈추면 작업 스레드는 끝나서 사라지고, 새 디버거 스레드가 1번 자리를 받습니다. 스레드 번호는 바뀔 수 있으니 Id로 구분합니다.
+- 비침습 attach는 `Wake debugger - code 80000007`로 시작하고 디버거 스레드가 생기지 않습니다. `bp`는 받아들이지만 `g`는 `No runnable debuggees error in 'g'`로 거절됩니다.
+- `.childdbg 1`을 켜면 자식이 `ntdll!LdrpDoDebuggerBreak`에서 멈추고 프롬프트가 `1:002>`가 됩니다. `|`에 부모는 `create`, 자식은 `child`로 보입니다.
+- 숙제 답: Windows 11 메모장의 `~0k`는 창 메시지가 아니라 `KERNELBASE!WaitOnAddress`(값이 바뀌기를 기다림)에 있고, `Notepad` 모듈은 심볼이 없어 `Notepad+0x121122`처럼 보입니다.

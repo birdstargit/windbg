@@ -65,7 +65,7 @@ WinDbg에서 **File › Attach to process**로 `deadlockdemo.exe`에 붙습니�
 ~*k
 ```
 
-`transfer`와 `audit` 두 스레드가 모두 `ntdll!RtlEnterCriticalSection` 안에서 기다리고 있습니다. 메인 스레드는 `WaitForMultipleObjects`로 두 스레드가 끝나기를 기다립니다.
+`transfer`와 `audit` 두 스레드가 모두 `ntdll!RtlEnterCriticalSection` 안에서 기다리고 있습니다(소스 줄은 호출한 줄의 다음 줄로 표시됨). 메인 스레드는 `WaitForMultipleObjects`로 두 스레드가 끝나기를 기다립니다.
 
 ### 3. 잠금을 누가 가지고 있나
 
@@ -120,3 +120,15 @@ C:\Lab\part2\ep07\deadlockdemo.exe fixed
 ## 숙제
 
 `deadlockdemo.exe wait`로 실행하면 이번에도 멈춥니다. 붙어서 `!locks`가 아무것도 보여 주지 않는 것을 확인하고, `~*k`로 두 스레드가 각각 무엇을 기다리는지 찾아 왜 멈췄는지 설명해 보세요.
+
+## 리허설에서 확인한 것
+
+Windows 11 x64, 2026-12-24 리허설 기준입니다. 주소와 스레드 ID는 실행마다 다릅니다.
+
+- `~*k`의 소스 줄은 `transfer` 25행, `audit` 40행, `main` 106행으로 보입니다. `k`는 돌아갈 주소가 있는 줄을 보여 주므로, 실제로 호출한 줄(24행, 39행, 104행)보다 아래로 표시됩니다.
+- 두 작업 스레드는 `NtWaitForAlertByThreadId` ← `RtlpWaitOnCriticalSection` ← `RtlpEnterCriticalSectionContended` ← `RtlEnterCriticalSection`에서 기다립니다.
+- `!locks`: `g_account_lock`의 `OwningThread`는 `transfer`, `g_log_lock`의 `OwningThread`는 `audit`입니다. `!cs -l`도 같은 정보를 보여 줍니다.
+- `dx`로 본 `LockCount`는 `-6`처럼 인코딩된 값입니다. 실제 의미는 `!cs`나 `!locks`로 봅니다.
+- `~~[ID]s`에 이 프로세스에 없는 ID를 넣으면 `Illegal thread error`가 납니다. `!locks`에서 읽은 값을 넣습니다.
+- `fixed`: `all done: balance=900 log=1`.
+- 숙제 답: `wait` 모드에서는 `!locks`가 비어 있습니다(`Scanned 4 critical sections`). 메인 스레드는 `run_wait`에서 `waiter` 스레드가 끝나기를, `waiter` 스레드는 시작 이벤트를 기다립니다. 이벤트를 켜는 `SetEvent`는 메인의 기다림이 끝난 뒤에야 실행되므로 둘은 영원히 서로를 기다립니다.

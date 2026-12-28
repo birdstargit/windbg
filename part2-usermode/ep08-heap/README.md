@@ -90,8 +90,10 @@ k
 `.exr -1`의 `Attempt to write to address` 뒤에 나온 주소(쓰려던 주소)를 넣습니다.
 
 ```
-!ext.heap -p -a 쓰려던주소
+!ext.heap -p -a 0000017eb78c6000
 ```
+
+위 주소는 예시입니다. 실행할 때마다 다르니, 자신의 `.exr -1` 출력에서 주소 숫자만 복사해 붙이세요.
 
 이 주소가 어느 힙 블록의 끝 바로 뒤인지(`!heap -p -a`로 치면 "exts.dll의 명령이 ext.dll로 옮겨졌다"는 안내만 나오므로 `!ext.`을 붙입니다), 그 블록을 할당한 스택(`copy_message` ← `main`)이 나옵니다.
 

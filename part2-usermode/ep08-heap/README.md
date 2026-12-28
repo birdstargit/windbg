@@ -72,7 +72,7 @@ k
 !gflag
 ```
 
-`hpa - Place heap allocations at ends of pages`가 보이면 켜진 것입니다.
+`hpa - Place heap allocations at ends of pages`가 보이면 켜진 것입니다. `!gflag`는 켜진 플래그를 세 글자 약어로 보여 주는데, `hpa`(heap page allocations)가 페이지 힙입니다. 1단계에서 본 `htc`는 꼬리 검사(heap tail checking)입니다.
 
 ### 3. 잘못 쓰는 순간에 멈춘다
 
@@ -106,7 +106,7 @@ k
 | 명령 | 뜻 |
 | --- | --- |
 | `pageheap_on.bat` / `pageheap_off.bat` | 페이지 힙 켜기 / 끄기 |
-| `!gflag` | 지금 프로세스에 켜진 전역 플래그 보기 (`hpa` = 페이지 힙) |
+| `!gflag` | 지금 프로세스에 켜진 전역 플래그 보기 (약어: `hpa` = 페이지 힙, `htc` = 꼬리 검사) |
 | `.lastevent` / `k` | 무엇 때문에 어디서 멈췄나 |
 | `!ext.heap -p -a 주소` | 그 주소가 속한 힙 블록과 할당한 스택 (`!heap -p -a`는 "ext.dll로 옮겨졌다"는 안내만 나옴) |
 

@@ -46,7 +46,7 @@ pageheap_on.bat     페이지 힙 켜기
 pageheap_off.bat    페이지 힙 끄기 (실습이 끝나면 꼭 끕니다)
 ```
 
-두 스크립트는 레지스트리의 `Image File Execution Options\heapdemo.exe`에 값을 쓰고 지웁니다. Debugging Tools for Windows의 `gflags /p /enable heapdemo.exe /full`과 같은 설정입니다. Store판 WinDbg에는 `gflags.exe`가 들어 있지 않아서 스크립트로 만들었습니다.
+두 스크립트는 레지스트리의 `Image File Execution Options\heapdemo.exe`에 값(`GlobalFlag`, `PageHeapFlags`)을 쓰고 지웁니다.
 
 설정은 프로그램이 **시작할 때** 읽힙니다. 켜고 끈 뒤에는 프로그램을 새로 실행해야 합니다.
 

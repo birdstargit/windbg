@@ -11,5 +11,6 @@
 | 5편 | 소스 없이 Windows API 따라가기 | [ep05-windows-api](ep05-windows-api/) |
 | 6편 | 실행 중인 프로세스에 붙기 | [ep06-attach](ep06-attach/) |
 | 7편 | 멀티스레드 문제: 데드락 | [ep07-deadlock](ep07-deadlock/) |
+| 8편 | 힙 손상 찾기 | [ep08-heap](ep08-heap/) |
 
 처음이라면 [저장소 첫 화면의 시작하기](../README.md#시작하기)부터 보세요.

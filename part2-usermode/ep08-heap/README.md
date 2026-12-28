@@ -1,0 +1,114 @@
+# 2부 8편 — 힙 손상 찾기
+
+힙 버퍼를 넘어 쓰는 버그는 쓰는 순간에는 아무 일도 없다가, 한참 뒤 전혀 다른 곳(`free`)에서 프로그램을 죽입니다. 이번 편에서는 크래시 위치와 버그 위치가 다르다는 것을 먼저 보고, **페이지 힙(page heap)**을 켜서 잘못 쓰는 바로 그 줄에서 멈추게 합니다. `!heap -p -a`로 그 메모리를 누가 할당했는지도 찾습니다.
+
+영상: [영상 링크]
+
+## 예제 구조
+
+`copy_message`는 32바이트를 할당하고 문자열을 그대로 복사합니다(20행). 두 번째 메시지는 65글자라서 버퍼를 34바이트 넘어 씁니다.
+
+| 줄 | 하는 일 |
+| --- | --- |
+| 19–20행 | `malloc(32)` 뒤 `strcpy` (버그) |
+| 42–44행 | `a`, `b`(긴 메시지), `c` 만들기 |
+| 48–50행 | `free(a)`, `free(b)`, `free(c)` |
+
+| 실행 방법 | 동작 |
+| --- | --- |
+| `heapdemo.exe` | 넘어 쓴 뒤 나중에 힙 함수 안에서 죽음 |
+| `heapdemo.exe uaf` | 숙제용. 해제한 버퍼에 다시 씀 |
+
+## 빌드
+
+처음이라면 [저장소 첫 화면의 시작하기](../../README.md#시작하기)부터 보세요.
+
+**x64 Native Tools Command Prompt for VS**에서:
+
+```
+cd /d C:\windbg\part2-usermode\ep08-heap
+build.bat
+```
+
+실행 후 파일 위치:
+
+```
+C:\Lab\part2\ep08\heapdemo.exe
+C:\Lab\part2\ep08\heapdemo.pdb
+```
+
+## 페이지 힙 켜고 끄기
+
+**관리자 권한** 명령 프롬프트에서 실행합니다.
+
+```
+pageheap_on.bat     페이지 힙 켜기
+pageheap_off.bat    페이지 힙 끄기 (실습이 끝나면 꼭 끕니다)
+```
+
+두 스크립트는 레지스트리의 `Image File Execution Options\heapdemo.exe`에 값을 쓰고 지웁니다. Debugging Tools for Windows의 `gflags /p /enable heapdemo.exe /full`과 같은 설정입니다. Store판 WinDbg에는 `gflags.exe`가 들어 있지 않아서 스크립트로 만들었습니다.
+
+설정은 프로그램이 **시작할 때** 읽힙니다. 켜고 끈 뒤에는 프로그램을 새로 실행해야 합니다.
+
+## 데모 명령
+
+### 1. 페이지 힙 없이: 엉뚱한 곳에서 죽는다
+
+`pageheap_off.bat`을 실행한 상태에서, WinDbg로 `C:\Lab\part2\ep08\heapdemo.exe`를 Launch합니다.
+
+```
+g
+.lastevent
+k
+```
+
+`free`나 `malloc` 안쪽, 힙 관리자(`ntdll!Rtl…Heap…`)에서 멈춥니다. 예외 코드는 대개 `c0000374`(힙 손상)입니다. 버그가 있는 `copy_message`는 스택에 없습니다.
+
+### 2. 페이지 힙 켜기
+
+관리자 명령 프롬프트에서 `pageheap_on.bat`을 실행하고, WinDbg에서 heapdemo를 다시 시작합니다(Ctrl+Shift+F5).
+
+```
+!gflag
+```
+
+`hpa`(Enable page heap)가 보이면 켜진 것입니다.
+
+### 3. 잘못 쓰는 순간에 멈춘다
+
+```
+g
+.lastevent
+k
+r rcx
+```
+
+이번에는 `strcpy` 안에서 접근 위반(`c0000005`)으로 멈추고, 스택에 `copy_message`의 20행이 보입니다. 페이지 힙은 할당한 블록 바로 뒤에 접근할 수 없는 페이지를 두기 때문에, 32바이트를 넘는 순간 멈춥니다.
+
+### 4. 누가 할당했나
+
+멈춘 주소(쓰려던 주소)를 넣습니다.
+
+```
+!heap -p -a @rcx
+```
+
+이 주소가 어느 힙 블록의 끝 바로 뒤인지, 그 블록을 할당한 스택(`copy_message` ← `main`)이 나옵니다.
+
+### 5. 끄기
+
+실습이 끝나면 관리자 명령 프롬프트에서 `pageheap_off.bat`을 실행합니다. 페이지 힙은 메모리를 많이 쓰고 느려서 평소에는 꺼 둡니다.
+
+## 이번 편 명령
+
+| 명령 | 뜻 |
+| --- | --- |
+| `pageheap_on.bat` / `pageheap_off.bat` | 페이지 힙 켜기 / 끄기 (= `gflags /p /enable … /full`) |
+| `!gflag` | 지금 프로세스에 켜진 전역 플래그 보기 (`hpa` = 페이지 힙) |
+| `.lastevent` / `k` | 무엇 때문에 어디서 멈췄나 |
+| `!heap -p -a 주소` | 그 주소가 속한 힙 블록과 할당한 스택 |
+| `!heap -s` | 힙 요약 |
+
+## 숙제
+
+페이지 힙을 켠 상태로 `heapdemo.exe uaf`를 실행하세요. 어디서 멈추는지 `k`로 확인하고, `!heap -p -a`로 그 메모리가 **누가 할당했고 누가 해제했는지** 찾아보세요. 끝나면 `pageheap_off.bat`으로 끕니다.

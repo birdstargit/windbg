@@ -90,7 +90,7 @@ k
 `.exr -1`의 `Attempt to write to address` 뒤에 나온 주소(쓰려던 주소)를 넣습니다.
 
 ```
-!ext.heap -p -a 0000017eb78c6000
+!ext.heap -p -a 000001c354abc000
 ```
 
 위 주소는 예시입니다. 실행할 때마다 다르니, 자신의 `.exr -1` 출력에서 주소 숫자만 복사해 붙이세요.
@@ -122,5 +122,6 @@ Windows 11 x64, 2026-12-27 리허설 기준입니다. 주소는 실행마다 다
 - 페이지 힙 없이 디버거로 실행: `!gflag`는 `0x70`(htc, hfc, hpc). `free(b)`에서 `HEAP[heapdemo.exe]: Heap block at … modified at … past requested size of 20`, `ntdll!RtlpBreakPointHeap`에서 int 3. 스택은 `RtlpCheckBusyBlockTail` ← `RtlDebugFreeHeap` ← `RtlFreeHeap` ← `_free_base` ← `main`(50행 표시, 실제 호출은 49행).
 - 페이지 힙: `!gflag`는 `0x02000000`(hpa). `heapdemo!__entry_from_strcat_in_strcpy+0x1f`에서 `c0000005`, 쓰려던 주소는 페이지 경계(`…6000`). 스택에 `copy_message+0x27`(21행 표시, 실제 호출은 20행), `main+0x7a`(43행).
 - `!heap -p -a`는 "exts.dll의 명령이 ext.dll로 옮겨졌다"는 안내만 나와서 `!ext.heap -p -a`로 바꿨습니다.
-- 숙제(`uaf`): `run_uaf+0x3e`(29행) `mov byte ptr [rcx+rax],58h`에서 `c0000005`, 해제된 블록에 쓰기.
+- `!ext.heap -p -a 쓰려던주소`: `busy allocation`, UserAddr `…bfe0` + UserSize `0x20` = 쓰려던 주소 `…c000`(블록 끝 바로 다음). 할당 스택에 `copy_message`(19행 malloc) ← `main`(43행).
+- 숙제 답(`uaf`): `run_uaf+0x3e`(29행) `mov byte ptr [rcx+rax],58h`에서 `c0000005`. `!ext.heap -p -a`는 `free-ed allocation`(해제된 블록)이라고 알려 주고 해제한 스택(`_free_base` ← `run_uaf` ← `main`)을 보여 줍니다.
 - 디버거 없이 명령 프롬프트에서 실행: 아무 오류 없이 `done`까지 출력하고 끝남. 힙이 망가진 채로 지나감.

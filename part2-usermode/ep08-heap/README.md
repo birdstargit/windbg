@@ -62,7 +62,7 @@ g
 k
 ```
 
-디버거로 시작하면 Windows가 디버그 힙 검사(`!gflag`의 `htc`, `hfc`, `hpc`)를 자동으로 켭니다. 그래서 `free(b)`가 블록 꼬리를 검사하다 `HEAP[heapdemo.exe]: Heap block at … modified at … past requested size of 20` 메시지를 내고 `ntdll!RtlpBreakPointHeap`의 int 3에서 멈춥니다. 버그가 있는 `copy_message`는 스택에 없습니다. 디버거 없이 실행하면 이 검사가 꺼져 있어서 힙 손상(`c0000374`)으로 죽거나 그냥 지나갈 수 있습니다.
+디버거로 시작하면 Windows가 디버그 힙 검사(`!gflag`의 `htc`, `hfc`, `hpc`)를 자동으로 켭니다. 그래서 `free(b)`가 블록 꼬리를 검사하다 `HEAP[heapdemo.exe]: Heap block at … modified at … past requested size of 20` 메시지를 내고 `ntdll!RtlpBreakPointHeap`의 int 3에서 멈춥니다. 버그가 있는 `copy_message`는 스택에 없습니다. 디버거 없이 명령 프롬프트에서 그냥 실행하면 이 검사가 꺼져 있어서, 망가진 채로 `done`까지 정상 출력되고 끝납니다.
 
 ### 2. 페이지 힙 켜기
 
@@ -123,3 +123,4 @@ Windows 11 x64, 2026-12-27 리허설 기준입니다. 주소는 실행마다 다
 - 페이지 힙: `!gflag`는 `0x02000000`(hpa). `heapdemo!__entry_from_strcat_in_strcpy+0x1f`에서 `c0000005`, 쓰려던 주소는 페이지 경계(`…6000`). 스택에 `copy_message+0x27`(21행 표시, 실제 호출은 20행), `main+0x7a`(43행).
 - `!heap -p -a`는 "exts.dll의 명령이 ext.dll로 옮겨졌다"는 안내만 나와서 `!ext.heap -p -a`로 바꿨습니다.
 - 숙제(`uaf`): `run_uaf+0x3e`(29행) `mov byte ptr [rcx+rax],58h`에서 `c0000005`, 해제된 블록에 쓰기.
+- 디버거 없이 명령 프롬프트에서 실행: 아무 오류 없이 `done`까지 출력하고 끝남. 힙이 망가진 채로 지나감.

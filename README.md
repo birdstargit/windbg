@@ -16,6 +16,8 @@ WinDbg로 Windows 프로그램과 드라이버를 디버깅하는 방법을 처�
 | 2부 유저 모드 디버깅 | 6편 | 실행 중인 프로세스에 붙기 | [part2-usermode/ep06-attach](part2-usermode/ep06-attach/) | [영상 링크] |
 | 2부 유저 모드 디버깅 | 7편 | 멀티스레드 문제: 데드락 | [part2-usermode/ep07-deadlock](part2-usermode/ep07-deadlock/) | [영상 링크] |
 | 2부 유저 모드 디버깅 | 8편 | 힙 손상 찾기 | [part2-usermode/ep08-heap](part2-usermode/ep08-heap/) | [영상 링크] |
+| 2부 유저 모드 디버깅 | 9편 | 유저 모드 종합 실습 I | [part2-usermode/ep09-practice](part2-usermode/ep09-practice/) | [영상 링크] |
+| 2부 유저 모드 디버깅 | 10편 | 유저 모드 종합 실습 II | [part2-usermode/ep09-practice](part2-usermode/ep09-practice/) | [영상 링크] |
 
 강의는 다섯 개의 큰 단계(기초 → 유저 모드 디버깅 → 커널 디버깅과 드라이버 → 크래시 덤프 분석 → 고급)를 단계마다 여러 편에 걸쳐 진행하며, 회차 폴더는 계속 추가됩니다.
 

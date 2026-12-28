@@ -62,7 +62,7 @@ g
 k
 ```
 
-`free`나 `malloc` 안쪽, 힙 관리자(`ntdll!Rtl…Heap…`)에서 멈춥니다. 예외 코드는 대개 `c0000374`(힙 손상)입니다. 버그가 있는 `copy_message`는 스택에 없습니다.
+디버거로 시작하면 Windows가 디버그 힙 검사(`!gflag`의 `htc`, `hfc`, `hpc`)를 자동으로 켭니다. 그래서 `free(b)`가 블록 꼬리를 검사하다 `HEAP[heapdemo.exe]: Heap block at … modified at … past requested size of 20` 메시지를 내고 `ntdll!RtlpBreakPointHeap`의 int 3에서 멈춥니다. 버그가 있는 `copy_message`는 스택에 없습니다. 디버거 없이 실행하면 이 검사가 꺼져 있어서 힙 손상(`c0000374`)으로 죽거나 그냥 지나갈 수 있습니다.
 
 ### 2. 페이지 힙 켜기
 
@@ -72,7 +72,7 @@ k
 !gflag
 ```
 
-`hpa`(Enable page heap)가 보이면 켜진 것입니다.
+`hpa - Place heap allocations at ends of pages`가 보이면 켜진 것입니다.
 
 ### 3. 잘못 쓰는 순간에 멈춘다
 
@@ -83,17 +83,17 @@ g
 k
 ```
 
-이번에는 `strcpy` 안에서 접근 위반(`c0000005`)으로 멈추고, 스택에 `copy_message`의 20행이 보입니다. 페이지 힙은 할당한 블록 바로 뒤에 접근할 수 없는 페이지를 두기 때문에, 32바이트를 넘는 순간 멈춥니다.
+이번에는 `strcpy` 안(`heapdemo!__entry_from_strcat_in_strcpy`)에서 접근 위반(`c0000005`)으로 멈추고, 스택에 `copy_message`가 보입니다(소스 줄은 반환 주소의 줄이라 21행으로 표시). 페이지 힙은 할당한 블록 바로 뒤에 접근할 수 없는 페이지를 두기 때문에, 32바이트를 넘는 순간 멈춥니다.
 
 ### 4. 누가 할당했나
 
 `.exr -1`의 `Attempt to write to address` 뒤에 나온 주소(쓰려던 주소)를 넣습니다.
 
 ```
-!heap -p -a 쓰려던주소
+!ext.heap -p -a 쓰려던주소
 ```
 
-이 주소가 어느 힙 블록의 끝 바로 뒤인지, 그 블록을 할당한 스택(`copy_message` ← `main`)이 나옵니다.
+이 주소가 어느 힙 블록의 끝 바로 뒤인지(`!heap -p -a`로 치면 "exts.dll의 명령이 ext.dll로 옮겨졌다"는 안내만 나오므로 `!ext.`을 붙입니다), 그 블록을 할당한 스택(`copy_message` ← `main`)이 나옵니다.
 
 ### 5. 끄기
 
@@ -106,9 +106,18 @@ k
 | `pageheap_on.bat` / `pageheap_off.bat` | 페이지 힙 켜기 / 끄기 (= `gflags /p /enable … /full`) |
 | `!gflag` | 지금 프로세스에 켜진 전역 플래그 보기 (`hpa` = 페이지 힙) |
 | `.lastevent` / `k` | 무엇 때문에 어디서 멈췄나 |
-| `!heap -p -a 주소` | 그 주소가 속한 힙 블록과 할당한 스택 |
+| `!ext.heap -p -a 주소` | 그 주소가 속한 힙 블록과 할당한 스택 (`!heap -p -a`는 "ext.dll로 옮겨졌다"는 안내만 나옴) |
 | `!heap -s` | 힙 요약 |
 
 ## 숙제
 
-페이지 힙을 켠 상태로 `heapdemo.exe uaf`를 실행하세요. 어디서 멈추는지 `k`로 확인하고, `!heap -p -a`로 그 메모리가 **누가 할당했고 누가 해제했는지** 찾아보세요. 끝나면 `pageheap_off.bat`으로 끕니다.
+페이지 힙을 켠 상태로 `heapdemo.exe uaf`를 실행하세요. 어디서 멈추는지 `k`로 확인하고, `!ext.heap -p -a`로 그 메모리가 **누가 할당했고 누가 해제했는지** 찾아보세요. 끝나면 `pageheap_off.bat`으로 끕니다.
+
+## 리허설에서 확인한 것
+
+Windows 11 x64, 2026-12-27 리허설 기준입니다. 주소는 실행마다 다릅니다.
+
+- 페이지 힙 없이 디버거로 실행: `!gflag`는 `0x70`(htc, hfc, hpc). `free(b)`에서 `HEAP[heapdemo.exe]: Heap block at … modified at … past requested size of 20`, `ntdll!RtlpBreakPointHeap`에서 int 3. 스택은 `RtlpCheckBusyBlockTail` ← `RtlDebugFreeHeap` ← `RtlFreeHeap` ← `_free_base` ← `main`(50행 표시, 실제 호출은 49행).
+- 페이지 힙: `!gflag`는 `0x02000000`(hpa). `heapdemo!__entry_from_strcat_in_strcpy+0x1f`에서 `c0000005`, 쓰려던 주소는 페이지 경계(`…6000`). 스택에 `copy_message+0x27`(21행 표시, 실제 호출은 20행), `main+0x7a`(43행).
+- `!heap -p -a`는 "exts.dll의 명령이 ext.dll로 옮겨졌다"는 안내만 나와서 `!ext.heap -p -a`로 바꿨습니다.
+- 숙제(`uaf`): `run_uaf+0x3e`(29행) `mov byte ptr [rcx+rax],58h`에서 `c0000005`, 해제된 블록에 쓰기.

@@ -16,7 +16,7 @@
 #define ORDER_COUNT 200
 #define PRICE       1000
 #define LABEL_SIZE  32
-#define LEDGER      357300
+#define EXPECTED    357300
 
 typedef struct { int id; const char *name; } CUSTOMER;
 typedef struct { int id; int customer_id; int qty; int price; } ORDER;
@@ -176,7 +176,7 @@ int main(int argc, char **argv)
         process_order(&g_orders[i]);
 
     if (batch == 'a')
-        printf("total = %lld (ledger = %d)\n", g_total, LEDGER);
+        printf("total = %lld (expected = %d)\n", g_total, EXPECTED);
     if (batch == 'c')
         save_report();
     printf("done\n");

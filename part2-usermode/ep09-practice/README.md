@@ -14,7 +14,7 @@
 | `orderdemo.exe b` | 주문 200건 처리 |
 | `orderdemo.exe c` | 주문 200건 처리 후 보고서 저장 |
 
-설정 파일 `C:\Lab\part2\ep09\orders.ini`에는 할인율 10%(`discount=10`)가 들어 있습니다. 장부상 올바른 합계(`ledger`)는 357300입니다.
+설정 파일 `C:\Lab\part2\ep09\orders.ini`에는 할인율 10%(`discount=10`)가 들어 있습니다. 올바른 합계(기대값, 출력의 `expected`)는 357300입니다.
 
 ## 빌드
 
@@ -42,7 +42,7 @@ C:\Lab\part2\ep09\orders.ini             설정 파일
 | # | 증상 | 언제 |
 | --- | --- | --- |
 | 1 | `[config] not found, discount = 0%` — 설정 파일이 있는데 못 읽음 | 모든 묶음 |
-| 2 | `total`이 `ledger`(357300)와 다름 | 묶음 a |
+| 2 | `total`이 `expected`(기대값 357300)와 다름 | 묶음 a |
 | 3 | 프로그램이 죽음 | 묶음 b |
 | 4 | 보고서를 저장하다 멈춤 | 묶음 c |
 | 5 | 디버거로 실행하면 `free`에서 멈춤 (그냥 실행하면 멀쩡함) | 묶음 a |
@@ -79,6 +79,6 @@ pageheap_off.bat    페이지 힙 끄기 (끝나면 꼭 끕니다)
 | 4 | `save_thread`와 `log_thread`가 잠금 두 개를 반대 순서로 잡음 | `log_thread` | 같은 순서로 잡기 |
 | 5 | 32바이트 라벨에 긴 고객 이름(주문 188, 고객 6)을 `sprintf` | `make_label` | 이름 길이에 맞게 할당 |
 
-고친 버전 실행 결과: 묶음 a는 `total = 357300 (ledger = 357300)`.
+고친 버전 실행 결과: 묶음 a는 `total = 357300 (expected = 357300)`.
 
 </details>

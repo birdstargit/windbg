@@ -105,11 +105,10 @@ k
 
 | 명령 | 뜻 |
 | --- | --- |
-| `pageheap_on.bat` / `pageheap_off.bat` | 페이지 힙 켜기 / 끄기 (= `gflags /p /enable … /full`) |
+| `pageheap_on.bat` / `pageheap_off.bat` | 페이지 힙 켜기 / 끄기 |
 | `!gflag` | 지금 프로세스에 켜진 전역 플래그 보기 (`hpa` = 페이지 힙) |
 | `.lastevent` / `k` | 무엇 때문에 어디서 멈췄나 |
 | `!ext.heap -p -a 주소` | 그 주소가 속한 힙 블록과 할당한 스택 (`!heap -p -a`는 "ext.dll로 옮겨졌다"는 안내만 나옴) |
-| `!heap -s` | 힙 요약 |
 
 ## 숙제
 

@@ -124,3 +124,4 @@ Windows 11 x64, 2026-12-27 리허설 기준입니다. 주소는 실행마다 다
 - `!ext.heap -p -a 쓰려던주소`: `busy allocation`, UserAddr `…bfe0` + UserSize `0x20` = 쓰려던 주소 `…c000`(블록 끝 바로 다음). 할당 스택에 `copy_message`(19행 malloc) ← `main`(43행).
 - 숙제 답(`uaf`): `run_uaf+0x3e`(29행) `mov byte ptr [rcx+rax],58h`에서 `c0000005`. `!ext.heap -p -a`는 `free-ed allocation`(해제된 블록)이라고 알려 주고 해제한 스택(`_free_base` ← `run_uaf` ← `main`)을 보여 줍니다.
 - 디버거 없이 명령 프롬프트에서 실행: 아무 오류 없이 `done`까지 출력하고 끝남. 힙이 망가진 채로 지나감.
+- `uaf`를 페이지 힙 없이 실행하면 해제한 메모리에 쓰고도 문제없이 종료됩니다.

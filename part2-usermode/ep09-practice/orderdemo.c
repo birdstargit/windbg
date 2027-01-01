@@ -5,7 +5,8 @@
  *   orderdemo.exe b    batch b: 200 orders
  *   orderdemo.exe c    batch c: 200 orders, then saves the report
  *
- * orderdemo_fixed.exe is the same source built with /DFIXED.
+ * orderdemo_fixed.exe is the same source built with /DORDERDEMO_FIXED.
+ * (The name is not FIXED: windows.h already has a type named FIXED.)
  */
 #define _CRT_SECURE_NO_WARNINGS
 #include <windows.h>
@@ -35,7 +36,7 @@ CRITICAL_SECTION g_log_lock;
 
 static void load_config(void)
 {
-#ifdef FIXED
+#ifdef ORDERDEMO_FIXED
     const wchar_t *path = L"C:\\Lab\\part2\\ep09\\orders.ini";
 #else
     const wchar_t *path = L"C:\\Lab\\part2\\ep09\\order.ini";
@@ -83,7 +84,7 @@ static CUSTOMER *find_customer(int id)
 
 static char *make_label(const CUSTOMER *c)
 {
-#ifdef FIXED
+#ifdef ORDERDEMO_FIXED
     size_t size = strlen(c->name) + 16;
 #else
     size_t size = LABEL_SIZE;
@@ -99,7 +100,7 @@ static void process_order(const ORDER *o)
     char *label;
     long long amount;
 
-#ifdef FIXED
+#ifdef ORDERDEMO_FIXED
     if (c == NULL || o->qty <= 0) {
         printf("[skip] order %d\n", o->id);
         return;
@@ -129,7 +130,7 @@ static DWORD WINAPI save_thread(LPVOID param)
 static DWORD WINAPI log_thread(LPVOID param)
 {
     (void)param;
-#ifdef FIXED
+#ifdef ORDERDEMO_FIXED
     EnterCriticalSection(&g_report_lock);
     printf("[log] writing log\n");
     Sleep(200);
@@ -164,7 +165,7 @@ int main(int argc, char **argv)
     setvbuf(stdout, NULL, _IONBF, 0);
     InitializeCriticalSection(&g_report_lock);
     InitializeCriticalSection(&g_log_lock);
-#ifdef FIXED
+#ifdef ORDERDEMO_FIXED
     printf("orderdemo (fixed) pid %lu, batch %c\n", GetCurrentProcessId(), batch);
 #else
     printf("orderdemo pid %lu, batch %c\n", GetCurrentProcessId(), batch);

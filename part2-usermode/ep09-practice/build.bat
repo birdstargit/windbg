@@ -7,7 +7,7 @@ rem  Run in "x64 Native Tools Command Prompt for VS".
 rem
 rem  Result:
 rem    C:\Lab\part2\ep09\orderdemo.exe        (program with bugs)
-rem    C:\Lab\part2\ep09\orderdemo_fixed.exe  (same source, /DFIXED)
+rem    C:\Lab\part2\ep09\orderdemo_fixed.exe  (same source, /DORDERDEMO_FIXED)
 rem    C:\Lab\part2\ep09\*.pdb
 rem    C:\Lab\part2\ep09\orders.ini           (settings: discount=10)
 rem ------------------------------------------------------------
@@ -29,7 +29,7 @@ if not exist "%LAB%" mkdir "%LAB%"
 pushd "%BUILD%"
 cl /nologo /Od /Zi /Foorderdemo.obj /Fdorderdemo_vc.pdb /Feorderdemo.exe "%SRC%" /link /DEBUG /INCREMENTAL:NO
 if errorlevel 1 goto :fail
-cl /nologo /Od /Zi /DFIXED /Foorderdemo_fixed.obj /Fdorderdemo_fixed_vc.pdb /Feorderdemo_fixed.exe "%SRC%" /link /DEBUG /INCREMENTAL:NO
+cl /nologo /Od /Zi /DORDERDEMO_FIXED /Foorderdemo_fixed.obj /Fdorderdemo_fixed_vc.pdb /Feorderdemo_fixed.exe "%SRC%" /link /DEBUG /INCREMENTAL:NO
 if errorlevel 1 goto :fail
 popd
 

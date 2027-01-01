@@ -35,7 +35,7 @@ C:\Lab\part2\ep09\orderdemo_fixed.exe    고친 프로그램 (10편 마지막에
 C:\Lab\part2\ep09\orders.ini             설정 파일
 ```
 
-`orderdemo_fixed.exe`는 같은 소스를 `/DFIXED`로 빌드한 것입니다. 소스에서 `#ifdef FIXED` 부분이 고친 코드입니다. **풀기 전에는 소스의 `FIXED` 부분을 보지 마세요.**
+`orderdemo_fixed.exe`는 같은 소스를 `/DORDERDEMO_FIXED`로 빌드한 것입니다. 소스에서 `#ifdef ORDERDEMO_FIXED` 부분이 고친 코드입니다. **풀기 전에는 소스의 `ORDERDEMO_FIXED` 부분을 보지 마세요.**
 
 ## 증상
 
